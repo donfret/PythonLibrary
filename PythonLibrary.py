@@ -69,7 +69,7 @@ def add(books):
 
 
 def search(books):
-    s = input("Введите фрагмент: ").lower()
+    s = input("Введите фрагмент названия или имени автора: ").lower()
     result = [b for b in books
               if s in b["title"].lower() or s in b["author"].lower()]
 
