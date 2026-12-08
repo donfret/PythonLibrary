@@ -1,8 +1,6 @@
-
 FILE = "books.txt"
 
 
-# Загрузка данных
 def load():
     books = []
     try:
@@ -20,7 +18,6 @@ def load():
     return books
 
 
-# Сохранение данных
 def save(books):
     with open(FILE, "w", encoding="utf-8") as f:
         for b in books:
@@ -28,7 +25,6 @@ def save(books):
                     f"{b['year']}|{b['total']}|{b['issued']}\n")
 
 
-# Поиск книги по ID
 def find(books, id):
     for b in books:
         if b["id"] == id:
@@ -36,7 +32,6 @@ def find(books, id):
     return None
 
 
-# Вывод книги
 def show(b):
     print(f"\nID: {b['id']} | {b['title']}")
     print(f"Автор: {b['author']} | Год: {b['year']}")
@@ -44,7 +39,6 @@ def show(b):
     print(f"Свободно: {b['total'] - b['issued']}")
 
 
-# Показать все книги
 def show_all(books):
     if not books:
         print("Каталог пуст.")
@@ -52,7 +46,6 @@ def show_all(books):
         show(b)
 
 
-# Добавление книги
 def add(books):
     try:
         title = input("Название: ").strip()
@@ -75,7 +68,6 @@ def add(books):
         print("Ошибка ввода!")
 
 
-# Поиск по названию или автору
 def search(books):
     s = input("Введите фрагмент: ").lower()
     result = [b for b in books
@@ -88,7 +80,6 @@ def search(books):
         print("Ничего не найдено.")
 
 
-# Изменение книги
 def edit(books):
     try:
         b = find(books, int(input("ID книги: ")))
@@ -116,7 +107,6 @@ def edit(books):
         print("Ошибка ввода!")
 
 
-# Удаление книги
 def delete(books):
     try:
         b = find(books, int(input("ID книги: ")))
@@ -132,7 +122,7 @@ def delete(books):
         print("Ошибка ввода!")
 
 
-# Выдача и возврат экземпляров
+# выдача и возврат книг
 def circulation(books, operation):
     try:
         b = find(books, int(input("ID книги: ")))
@@ -162,7 +152,6 @@ def circulation(books, operation):
         print("Ошибка ввода!")
 
 
-# Статистика
 def stats(books):
     total = sum(b["total"] for b in books)
     issued = sum(b["issued"] for b in books)
@@ -173,7 +162,6 @@ def stats(books):
     print("Свободно:", total - issued)
 
 
-# Главное меню
 def main():
     books = load()
 
